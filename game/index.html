@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TYPESPLICE | Letterpress Word-Splicing Game</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%231E1B18'/%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='none' stroke='%23C83E2B' stroke-width='2'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='bold' fill='%23F5EFE2'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="masthead">
+      <div class="brand-block">
+        <button type="button" class="brand-mark" data-action="open-howto" aria-label="TYPESPLICE home and rules">
+          <span class="brand-stamp" aria-hidden="true">TS</span>
+          <span class="brand-text">
+            <span class="brand-name">TYPESPLICE</span>
+            <span class="brand-kicker">LETTERPRESS WORD PUZZLE</span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="edition-strip" id="edition-strip" aria-label="Press editions 1 to 6"></nav>
+
+      <div class="header-right">
+        <div class="header-stats" id="header-stats" aria-live="polite"></div>
+        <div class="header-actions">
+          <button type="button" class="hdr-btn" id="btn-howto" data-action="open-howto">Rules (?)</button>
+          <button type="button" class="hdr-btn" id="btn-mute" data-action="toggle-mute" aria-pressed="false">Sound: On</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- START / HOW-TO-PLAY SCREEN -->
+      <section id="view-howto" class="howto-view" aria-labelledby="howto-title">
+        <div class="howto-hero">
+          <div class="howto-intro">
+            <p class="folio-label">SIX-EDITION PRESS SHIFT · LETTER-CONSERVING WORDPLAY</p>
+            <h1 id="howto-title" class="howto-title">Cut letters from one word.<br>Wedge them into another.</h1>
+            <p class="howto-lead">
+              Every tile on the press bed stays in play: nothing is added or thrown away.
+              Pull <strong>1 or 2 adjacent letters</strong> out of a word and drop them into any gap of another word to match the target blueprints.
+              <strong>Both resulting words must stay real English words.</strong>
+            </p>
+            <div class="howto-cta-row">
+              <button type="button" id="btn-start-play" class="btn btn--primary btn--lg" data-action="start-play">Start Press Shift</button>
+              <span class="dict-note" id="howto-dict-count">Offline dictionary loaded</span>
+            </div>
+          </div>
+
+          <div class="howto-diagram-card" aria-label="Visual example of single-letter and twin-letter splices">
+            <div class="diag-heading">THE WORDPLAY TWIST</div>
+
+            <div class="diag-example">
+              <div class="diag-step-tag">1-TILE CUT</div>
+              <div class="diag-row">
+                <div class="mini-word">
+                  <span class="mt">C</span><span class="mt mt--cut">H</span><span class="mt">A</span><span class="mt">R</span><span class="mt">T</span>
+                </div>
+                <span class="diag-op">&#8594;</span>
+                <div class="mini-word">
+                  <span class="mt mt--ok">C</span><span class="mt mt--ok">A</span><span class="mt mt--ok">R</span><span class="mt mt--ok">T</span>
+                </div>
+                <span class="diag-check">&#10003;</span>
+              </div>
+              <div class="diag-row">
+                <div class="mini-word">
+                  <span class="mt-gap">+</span><span class="mt">A</span><span class="mt">I</span><span class="mt">R</span>
+                </div>
+                <span class="diag-op">&#8594;</span>
+                <div class="mini-word">
+                  <span class="mt mt--cut">H</span><span class="mt mt--ok">A</span><span class="mt mt--ok">I</span><span class="mt mt--ok">R</span>
+                </div>
+                <span class="diag-check">&#10003;</span>
+              </div>
+            </div>
+
+            <div class="diag-divider"></div>
+
+            <div class="diag-example">
+              <div class="diag-step-tag diag-step-tag--twin">2-TILE TWIN CLIP (+40 BONUS)</div>
+              <div class="diag-row">
+                <div class="mini-word">
+                  <span class="mt mt--cut">C</span><span class="mt mt--cut">L</span><span class="mt">E</span><span class="mt">A</span><span class="mt">R</span>
+                </div>
+                <span class="diag-op">&#8594;</span>
+                <div class="mini-word">
+                  <span class="mt mt--ok">E</span><span class="mt mt--ok">A</span><span class="mt mt--ok">R</span>
+                </div>
+                <span class="diag-check">&#10003;</span>
+              </div>
+              <div class="diag-row">
+                <div class="mini-word">
+                  <span class="mt-gap">+</span><span class="mt">O</span><span class="mt">W</span><span class="mt">N</span>
+                </div>
+                <span class="diag-op">&#8594;</span>
+                <div class="mini-word">
+                  <span class="mt mt--cut">C</span><span class="mt mt--cut">L</span><span class="mt mt--ok">O</span><span class="mt mt--ok">W</span><span class="mt mt--ok">N</span>
+                </div>
+                <span class="diag-check">&#10003;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="howto-columns">
+          <div class="info-box">
+            <h2 class="info-title">RULES</h2>
+            <ul class="rules-list">
+              <li><strong>Keep every word real:</strong> Cutting a clip must leave a valid 3 to 7 letter word, and wedging it in must form a valid 3 to 7 letter word.</li>
+              <li><strong>Conserve all letters:</strong> Bounce a letter onto a neighbor rail and back into a new slot to rearrange letters inside a word.</li>
+              <li><strong>Beat Par for 3 Stars:</strong> Solve at or under Par with zero hints for a full 3-star brass stamp and Par bonus points.</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h2 class="info-title">CONTROLS</h2>
+            <dl class="controls-grid">
+              <div><dt>Mouse</dt><dd>Click a tile to lift, Shift+Click adjacent tile for 2-tile clip, click any <strong>+</strong> gap to stamp.</dd></div>
+              <div><dt>1 / 2 / 3</dt><dd>Select word rail or aim drop target rail.</dd></div>
+              <div><dt>Arrows + Enter</dt><dd>Move along tiles or drop gaps, then press Enter to stamp.</dd></div>
+              <div><dt>Space</dt><dd>Toggle between 1-Tile and 2-Tile twin clip.</dd></div>
+              <div><dt>Z / H / R / M</dt><dd>Undo move, optimal Hint, Reset board, Mute sound.</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="howto-editions-block">
+          <div class="editions-bar-head">
+            <h2 class="info-title">SELECT AN EDITION</h2>
+            <span class="editions-bar-sub">Play in order or jump directly to any proof</span>
+          </div>
+          <div id="howto-editions" class="howto-editions-grid"></div>
+        </div>
+      </section>
+
+      <!-- LIVE GAMEPLAY PRESS BED -->
+      <section id="view-play" class="play-view" hidden aria-label="Active word-splicing press bed">
+        <div class="play-workspace">
+          <div class="press-column">
+            <div class="press-top-bar">
+              <div id="edition-meta" class="edition-meta"></div>
+              <div class="rule-strip" aria-label="Rule reminder">
+                <strong>RULE:</strong> Cut 1 or 2 adjacent tiles · Drop into another rail · Keep both words real
+              </div>
+            </div>
+
+            <div class="galley-frame">
+              <div id="galley-board" class="galley-board"></div>
+              <svg id="splice-arc-svg" class="splice-arc-svg" aria-hidden="true"></svg>
+            </div>
+
+            <div id="preview-bar" class="preview-bar" aria-live="polite"></div>
+
+            <div class="toolbar-row">
+              <div class="clip-toggle" role="group" aria-label="Clip size">
+                <span class="tool-caption">CLIP SIZE</span>
+                <button type="button" id="btn-clip-1" class="seg-btn seg-btn--active" data-action="clip-1" aria-pressed="true">1 Tile</button>
+                <button type="button" id="btn-clip-2" class="seg-btn" data-action="clip-2" aria-pressed="false">2 Tiles <span class="kbd-mini">Space</span></button>
+              </div>
+              <div class="tool-actions">
+                <button type="button" id="btn-undo" class="tool-btn" data-action="undo">Undo <span class="kbd-mini">Z</span></button>
+                <button type="button" id="btn-hint" class="tool-btn tool-btn--brass" data-action="hint">Hint <span class="kbd-mini">H</span></button>
+                <button type="button" id="btn-reset" class="tool-btn" data-action="reset-edition">Reset <span class="kbd-mini">R</span></button>
+              </div>
+            </div>
+
+            <div id="feedback-bar" class="feedback-bar feedback-bar--info" role="status" aria-live="polite"></div>
+          </div>
+
+          <aside class="proof-sidebar" aria-label="Proof tape and printer note">
+            <div class="tape-card">
+              <div class="tape-head">
+                <h3 class="tape-title">PROOF TAPE</h3>
+                <span class="tape-sub">Completed splices</span>
+              </div>
+              <ol id="proof-tape-list" class="proof-tape-list"></ol>
+            </div>
+
+            <div class="note-card">
+              <h3 class="tape-title">SETTER'S NOTE</h3>
+              <p id="edition-tip" class="note-text"></p>
+            </div>
+
+            <div class="legend-card">
+              <h3 class="tape-title">KEY &amp; KEYS</h3>
+              <div class="legend-swatches">
+                <span><i class="sw sw--cut"></i> Lifted clip</span>
+                <span><i class="sw sw--ok"></i> Valid gap / match</span>
+                <span><i class="sw sw--hint"></i> Optimal hint</span>
+              </div>
+              <p class="keys-compact"><strong>1-3</strong> Rail · <strong>&#8592;&#8594;</strong> Move · <strong>Space</strong> 1/2 Tiles · <strong>Enter</strong> Stamp · <strong>Esc</strong> Clear</p>
+            </div>
+          </aside>
+        </div>
+
+        <div id="overlay-clear" class="overlay-clear" hidden></div>
+      </section>
+
+      <!-- FINAL SHIFT PROOF CERTIFICATE -->
+      <section id="view-complete" class="complete-view" hidden aria-label="Final shift summary"></section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
