@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" width="1200" height="236" role="img" aria-label="TYPESPLICE">
+  <defs>
+    <linearGradient id="hbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#EDF6FE"/>
+      <stop offset="100%" stop-color="#C4E2FA"/>
+    </linearGradient>
+    <linearGradient id="hw1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B5DCFA" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#5EA9EB" stop-opacity="0.50"/>
+    </linearGradient>
+    <linearGradient id="hw2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E60A6" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#0D325E" stop-opacity="0.88"/>
+    </linearGradient>
+    <clipPath id="hclip"><rect width="1200" height="236" rx="16"/></clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <g clip-path="url(#hclip)">
+    <rect width="1200" height="236" fill="url(#hbg)"/>
+    <path d="M 0 198 C 280 182, 540 212, 840 180 C 990 164, 1105 170, 1200 178 L 1200 236 L 0 236 Z" fill="url(#hw1)"/>
+    <path d="M 0 214 C 310 202, 600 226, 900 196 C 1030 184, 1125 190, 1200 196 L 1200 236 L 0 236 Z" fill="url(#hw2)"/>
+    <path d="M 0 214 C 310 202, 600 226, 900 196 C 1030 184, 1125 190, 1200 196" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.2"/>
+        <g transform="translate(888, 34)" fill="none">
+      <!-- Top rail -->
+      <line x1="0" y1="26" x2="256" y2="26" stroke="#1D63B0" stroke-opacity="0.24" stroke-width="1.4"/>
+      <g transform="translate(10, 4)">
+        <rect width="42" height="44" rx="7" fill="rgba(255,255,255,0.92)" stroke="#B8D6F3" stroke-width="1.2"/>
+        <text x="21" y="29" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#0B2242">P</text>
+      </g>
+      <g transform="translate(60, 4)">
+        <rect width="42" height="44" rx="7" fill="rgba(255,255,255,0.92)" stroke="#B8D6F3" stroke-width="1.2"/>
+        <text x="21" y="29" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#0B2242">E</text>
+      </g>
+      <!-- Target wedge gap -->
+      <g transform="translate(110, 4)">
+        <rect width="42" height="44" rx="7" fill="rgba(29,99,176,0.08)" stroke="#1D63B0" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="21" y="29" text-anchor="middle" class="mono" font-size="16" font-weight="700" fill="#1D63B0">+</text>
+      </g>
+      <g transform="translate(160, 4)">
+        <rect width="42" height="44" rx="7" fill="rgba(255,255,255,0.92)" stroke="#B8D6F3" stroke-width="1.2"/>
+        <text x="21" y="29" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#0B2242">A</text>
+      </g>
+      <g transform="translate(210, 4)">
+        <rect width="42" height="44" rx="7" fill="rgba(255,255,255,0.92)" stroke="#B8D6F3" stroke-width="1.2"/>
+        <text x="21" y="29" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#0B2242">L</text>
+      </g>
+
+      <!-- Curved splice connector -->
+      <path d="M 131 48 C 131 74, 81 74, 81 94" stroke="#1D63B0" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <circle cx="131" cy="48" r="3" fill="#0B2242"/>
+      <circle cx="81" cy="94" r="3" fill="#0B2242"/>
+
+      <!-- Bottom rail -->
+      <line x1="0" y1="116" x2="256" y2="116" stroke="#1D63B0" stroke-opacity="0.24" stroke-width="1.4"/>
+      <g transform="translate(60, 94)">
+        <rect width="42" height="44" rx="7" fill="#69B4F2" stroke="#0B2242" stroke-opacity="0.7" stroke-width="1.4"/>
+        <text x="21" y="29" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#FFFFFF">T</text>
+      </g>
+      <g transform="translate(110, 94)">
+        <rect width="42" height="44" rx="7" fill="rgba(255,255,255,0.92)" stroke="#B8D6F3" stroke-width="1.2"/>
+        <text x="21" y="29" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#0B2242">R</text>
+      </g>
+      <g transform="translate(160, 94)">
+        <rect width="42" height="44" rx="7" fill="rgba(255,255,255,0.92)" stroke="#B8D6F3" stroke-width="1.2"/>
+        <text x="21" y="29" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#0B2242">A</text>
+      </g>
+      <g transform="translate(210, 94)">
+        <rect width="42" height="44" rx="7" fill="rgba(255,255,255,0.92)" stroke="#B8D6F3" stroke-width="1.2"/>
+        <text x="21" y="29" text-anchor="middle" class="mono" font-size="18" font-weight="700" fill="#0B2242">N</text>
+      </g>
+    </g>
+    <text x="60" y="58" class="mono" font-size="11.5" font-weight="600" letter-spacing="0.14em" fill="#1D63B0">VANILLA JS · LETTERPRESS PUZZLE</text>
+    <text x="58" y="108" class="sans" font-size="44" font-weight="700" letter-spacing="-0.025em" fill="#0B2242">TYPESPLICE</text>
+    <text x="60" y="142" class="sans" font-size="15.5" fill="#385F89">Offline letterpress word-splicing puzzle game with BFS hint solver &amp; Web Audio</text>
+        <g transform="translate(60, 166)">
+      <rect width="109" height="27" rx="13.5" fill="rgba(29,99,176,0.08)" stroke="rgba(29,99,176,0.26)" stroke-width="1"/>
+      <text x="54.5" y="17.5" text-anchor="middle" class="mono" font-size="11.2" fill="#13457D">Play Online</text>
+    </g>    <g transform="translate(179, 166)">
+      <rect width="146" height="27" rx="13.5" fill="rgba(29,99,176,0.08)" stroke="rgba(29,99,176,0.26)" stroke-width="1"/>
+      <text x="73" y="17.5" text-anchor="middle" class="mono" font-size="11.2" fill="#13457D">6 Press Editions</text>
+    </g>    <g transform="translate(335, 166)">
+      <rect width="95" height="27" rx="13.5" fill="rgba(29,99,176,0.08)" stroke="rgba(29,99,176,0.26)" stroke-width="1"/>
+      <text x="47.5" y="17.5" text-anchor="middle" class="mono" font-size="11.2" fill="#13457D">Zero Deps</text>
+    </g>    <g transform="translate(440, 166)">
+      <rect width="84" height="27" rx="13.5" fill="rgba(29,99,176,0.08)" stroke="rgba(29,99,176,0.26)" stroke-width="1"/>
+      <text x="42" y="17.5" text-anchor="middle" class="mono" font-size="11.2" fill="#13457D">MIT</text>
+    </g>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="234.5" rx="15.25" fill="none" stroke="#C9E0F7" stroke-width="1.2"/>
+</svg>
